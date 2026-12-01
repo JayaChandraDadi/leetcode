@@ -1,14 +1,14 @@
 class Solution:
-    def maxArea(self, nums: list[int]) -> int:
-        i = 0
-        n = len(nums)
-        j = n - 1
-        ans = float('-inf')
-        while(i<=j):
-            if nums[i]<=nums[j]:
-                ans = max(ans,nums[i]*(j-i))
-                i+=1
+    def maxArea(self, height: list[int]) -> int:
+        n = len(height)
+        l = 0
+        r = n-1
+        maxarea = 0
+        while(l<=r):
+            if height[l]<=height[r]:
+                maxarea = max(maxarea,height[l]*(r-l))
+                l+=1
             else:
-                ans = max(ans,nums[j]*(j-i))
-                j-=1
-        return ans
+                maxarea = max(maxarea,height[r]*(r-l))
+                r-=1
+        return maxarea
