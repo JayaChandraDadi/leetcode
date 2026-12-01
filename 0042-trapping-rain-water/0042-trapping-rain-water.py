@@ -1,22 +1,21 @@
 class Solution:
-    def trap(self, nums: list[int]) -> int:
-        i = 0
-        n = len(nums)
-        j = n - 1
+    def trap(self, height: list[int]) -> int:
+        l = 0
+        r = len(height) - 1
         leftmax = float('-inf')
         rightmax = float('-inf')
         ans = 0
-        while(i<=j):
-            if nums[i]<=nums[j]:
-                if leftmax>nums[i]:
-                    ans+=(leftmax - nums[i])
+        while(l<=r):
+            if height[l]<=height[r]:
+                if height[l]>=leftmax:
+                    leftmax = height[l]
                 else:
-                    leftmax = nums[i]
-                i+=1
+                    ans+=(leftmax - height[l])
+                l+=1
             else:
-                if rightmax>nums[j]:
-                    ans+=(rightmax - nums[j])
+                if height[r]>=rightmax:
+                    rightmax = height[r]
                 else:
-                    rightmax = nums[j]
-                j-=1
+                    ans+=(rightmax - height[r])
+                r-=1
         return ans
