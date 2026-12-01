@@ -1,11 +1,11 @@
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         n = len(nums)
-        ans = []
         nums.sort()
+        ans = []
         for i in range(n):
             if i>0 and nums[i]==nums[i-1]:
-               continue
+                continue
             j = i+1
             k = n - 1
             while(j<k):
