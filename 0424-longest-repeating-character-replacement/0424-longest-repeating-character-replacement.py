@@ -14,7 +14,7 @@ class Solution:
             changes = r-l+1 - maxfreq
             while(changes>k):
                 hashmap[s[l]]-=1
-                maxfreq = max(maxfreq,hashmap[s[l]])
+                #maxfreq = max(maxfreq,hashmap[s[l]])
                 l+=1
                 changes = r-l+1 - maxfreq
             maxlen = max(maxlen,r-l+1)
