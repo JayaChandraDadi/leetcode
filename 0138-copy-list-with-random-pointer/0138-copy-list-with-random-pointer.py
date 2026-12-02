@@ -10,23 +10,27 @@ class Node:
 class Solution:
     def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
         if not head:
-            return 
+            return None
         temp = head
-        while(temp!=None):
-            newnode = Node(temp.val)
-            newnode.next = temp.next
-            temp.next = newnode
+        while(temp):
+            NewNode = Node(temp.val)
+            NewNode.next = temp.next
+            temp.next = NewNode
+            temp = temp.next.next
+        temp = head
+        while(temp):
+            newnode = temp.next
+            oldrandom = temp.random
+            if oldrandom:
+                newnode.random = oldrandom.next
             temp = temp.next.next
         newhead = head.next
         temp = head
-        while(temp!=None):
-            temp.next.random = temp.random.next if temp.random else None
-            temp = temp.next.next
-        temp = head
-        while(temp!=None):
-            temp1 = temp.next
-            temp.next = temp.next.next
-            if temp1.next:
-                temp1.next = temp1.next.next
+        while(temp):
+            newnode = temp.next
+            front = newnode.next
+            if front:
+                newnode.next = front.next
+            temp.next = front
             temp = temp.next
         return newhead
