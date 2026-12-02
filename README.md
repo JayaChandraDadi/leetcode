@@ -1619,4 +1619,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0528-random-pick-with-weight](https://github.com/JayaChandraDadi/leetcode/tree/master/0528-random-pick-with-weight) |
+## Floyd's Cycle Finding Algorithm
+|  |
+| ------- |
+| [0141-linked-list-cycle](https://github.com/JayaChandraDadi/leetcode/tree/master/0141-linked-list-cycle) |
 <!---LeetCode Topics End-->
