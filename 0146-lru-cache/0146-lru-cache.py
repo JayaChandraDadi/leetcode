@@ -1,21 +1,10 @@
 class ListNode:
     def __init__(self,key,value):
         self.key = key
-        self.value =value
-        self.next = None
+        self.val = value
         self.prev = None
+        self.next = None
 class LRUCache:
-    def insertfront(self,node):
-        temp = self.head.next
-        self.head.next = node
-        node.next = temp
-        node.prev = self.head
-        temp.prev = node
-    def deletefromend(self,node):
-        before = node.prev
-        front = node.next
-        before.next = front
-        front.prev = before
     def __init__(self, capacity: int):
         self.capacity = capacity
         self.hashmap = {}
@@ -23,32 +12,41 @@ class LRUCache:
         self.tail = ListNode(-1,-1)
         self.head.next = self.tail
         self.tail.prev = self.head
+    def deletefromend(self,node):
+        before = node.prev
+        nextnode = node.next
+        before.next = nextnode
+        nextnode.prev = before
+    def insertfromfront(self,node):
+        temp = self.head.next
+        node.next = temp
+        temp.prev = node
+        self.head.next = node
+        node.prev = self.head
     def get(self, key: int) -> int:
         if key not in self.hashmap:
             return -1
-        else:
-            node = self.hashmap[key]
-            self.deletefromend(node)
-            self.insertfront(node)
-            return node.value
+        node = self.hashmap[key]
+        self.deletefromend(node)
+        self.insertfromfront(node)
+        return node.val
     def put(self, key: int, value: int) -> None:
         if key in self.hashmap:
             node = self.hashmap[key]
-            node.value = value
+            node.val = value
+            self.hashmap[key] = node
             self.deletefromend(node)
-            self.insertfront(node)
-            return 
-        node = ListNode(key,value)
-        if len(self.hashmap)<self.capacity:
-            self.hashmap[key] = node
-            self.insertfront(node)
-            return 
+            self.insertfromfront(node)
+            
         else:
-            endnode = self.tail.prev
-            self.deletefromend(endnode)
-            del self.hashmap[endnode.key]
+            if len(self.hashmap)>=self.capacity:
+                node = self.tail.prev
+                self.deletefromend(node)
+                del self.hashmap[node.key]
+            node = ListNode(key,value)
             self.hashmap[key] = node
-            self.insertfront(node)
+            self.insertfromfront(node)
+
 # Your LRUCache object will be instantiated and called as such:
 # obj = LRUCache(capacity)
 # param_1 = obj.get(key)
