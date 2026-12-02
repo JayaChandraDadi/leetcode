@@ -1,38 +1,42 @@
 # Definition for singly-linked list.
-# class ListNode(object):
+# class ListNode:
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
-class Solution(object):
-    def addTwoNumbers(self, l1, l2):
+class Solution:
+    def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
         temp1 = l1
         temp2 = l2
-        dummynode = ListNode(-1)
-        temp = dummynode
         carry = 0
-        while(temp1!=None and temp2!=None):
+        dummynode = ListNode(-1)
+        tail = dummynode
+        while(temp1 and temp2):
             sum1 = temp1.val + temp2.val + carry
             remainder = sum1%10
             carry = sum1//10
-            temp.next = ListNode(remainder)
+            newnode = ListNode(remainder)
+            tail.next = newnode
+            tail = tail.next
             temp1 = temp1.next
             temp2 = temp2.next
-            temp = temp.next
-        while(temp1!=None):
-            sum1 = temp1.val+carry
+        while(temp1):
+            sum1 = temp1.val + carry
             remainder = sum1%10
             carry = sum1//10
-            temp.next = ListNode(remainder)
+            newnode = ListNode(remainder)
+            tail.next = newnode
+            tail = tail.next
             temp1 = temp1.next
-            temp = temp.next
-        while(temp2!=None):
-            sum1 = temp2.val+carry
+        while(temp2):
+            sum1 = temp2.val + carry
             remainder = sum1%10
             carry = sum1//10
-            temp.next = ListNode(remainder)
+            newnode = ListNode(remainder)
+            tail.next = newnode
+            tail = tail.next
             temp2 = temp2.next
-            temp = temp.next
         if carry!=0:
-            temp.next = ListNode(carry)
-            
+            newnode = ListNode(carry)
+            tail.next = newnode
         return dummynode.next
+        
