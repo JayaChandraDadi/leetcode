@@ -1,30 +1,24 @@
 # Definition for singly-linked list.
-# class ListNode(object):
+# class ListNode:
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
-class Solution(object):
-    def removeNthFromEnd(self, head, n):
-        temp = head
+class Solution:
+    def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
         length = 0
-        while(temp!=None):
+        temp = head
+        while(temp):
             length+=1
             temp = temp.next
-        if length==1:
-            return 
-        temp = head
-        prev = None
-        element = length-n
+        k = length - n
+        if k==0:
+            return head.next
         ct = 0
-        if element==0:
-            head = temp.next
-            temp.next=None
-            return head  
-        while(temp!=None):
-            ct+=1
+        prev = None
+        temp = head
+        while(ct!=k):
             prev = temp
             temp = temp.next
-            if ct==element:
-                prev.next = temp.next
-                break
+            ct+=1
+        prev.next = temp.next
         return head
