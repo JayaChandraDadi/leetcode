@@ -1,31 +1,23 @@
-class Solution(object):
-    def mergesort(self,head1,head2):
-        dummynode = ListNode()
-        temp = dummynode
-        left = head1
-        right = head2
-        while(left!=None and right!=None):
-            if left.val<=right.val:
-                temp.next  = left
-                left = left.next
-            else:
-                temp.next = right
-                right = right.next
-            temp = temp.next
-        temp.next = left if left else right
-        return dummynode.next
-        
-    def mergeKLists(self, lists):
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+import heapq
+class Solution:
+    def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
+        pq = []
         n = len(lists)
-        dummynode = ListNode()
-        ans = dummynode
-        if n==1:
-            return lists[0]
-        i = 1
-        while(len(lists)>1 and i<n):
-            if ans.next==None:
-                ans.next = self.mergesort(lists[i],lists[i-1])
-            else:
-                ans.next = self.mergesort(ans.next,lists[i])
-            i+=1
-        return ans.next
+        dummynode = ListNode(-1)
+        tail = dummynode
+        for i in range(n):
+            temp = lists[i]
+            if temp:
+                heapq.heappush(pq,(temp.val,i,temp))
+        while(pq):
+            _,idx,node = heapq.heappop(pq)
+            tail.next = node
+            tail = tail.next
+            if node.next:
+                heapq.heappush(pq,(node.next.val,idx,node.next))
+        return dummynode.next
