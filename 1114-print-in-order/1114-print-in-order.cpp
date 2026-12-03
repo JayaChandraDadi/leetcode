@@ -1,37 +1,26 @@
-#include <mutex>
-#include <condition_variable>
+#include <semaphore>
 class Foo {
 private:
-    mutex mtx;
-    condition_variable cv_second;
-    condition_variable cv_third;
-    int stage = 1;
+    binary_semaphore sem2{0};
+    binary_semaphore sem3{0};
 public:
     Foo() {
+        
     }
 
     void first(function<void()> printFirst) {
-        lock_guard<mutex> lock(mtx);
         printFirst();
-        stage++;
-        cv_second.notify_one();
+        sem2.release();
     }
 
     void second(function<void()> printSecond) {
-        unique_lock<mutex> lock(mtx);
-        while(stage!=2) {
-            cv_second.wait(lock);
-        }
+        sem2.acquire();
         printSecond();
-        stage++;
-        cv_third.notify_one();
+        sem3.release();
     }
 
     void third(function<void()> printThird) {
-        unique_lock<mutex> lock(mtx);
-        while(stage!=3) {
-            cv_third.wait(lock);
-        }
+        sem3.acquire();
         printThird();
     }
 };
