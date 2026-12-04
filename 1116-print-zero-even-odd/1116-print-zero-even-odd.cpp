@@ -1,13 +1,12 @@
 #include <mutex>
 #include <condition_variable>
+#include <semaphore>
 class ZeroEvenOdd {
 private:
     int n;
-    mutex mtx;
-    condition_variable cv_zero;
-    condition_variable cv_one;
-    condition_variable cv_two;
-    int flag = 0;
+    binary_semaphore sem1{1};
+    binary_semaphore sem2{0};
+    binary_semaphore sem3{0};
 public:
     ZeroEvenOdd(int n) {
         this->n = n;
@@ -15,59 +14,31 @@ public:
 
     // printNumber(x) outputs "x", where x is an integer.
     void zero(function<void(int)> printNumber) {
-        int i = 0;
-        while(i<n) {
-            unique_lock<mutex> lock(mtx);
-            while(flag!=0) {
-                cv_zero.wait(lock);
-            }
+        for(int i=0;i<n;i++) {
+            sem1.acquire();
             printNumber(0);
-            flag = 1;
-            lock.unlock();
-            cv_one.notify_one();
-            i+=1;
-            if (i==n) {
-                break;
+            if (i%2==0) {
+                sem2.release();
             }
-            lock.lock();
-            while(flag!=0) {
-                cv_zero.wait(lock);
-            }
-            printNumber(0);
-            flag = 2;
-            lock.unlock();
-            cv_two.notify_one();
-            i+=1;
+            else {
+                sem3.release();
+            } 
         }
     }
 
     void even(function<void(int)> printNumber) {
-        int i = 2;
-        while(i<=n) {
-            unique_lock<mutex> lock(mtx);
-            while(flag!=2) {
-                cv_two.wait(lock);
-            }
+         for(int i=2;i<=n;i+=2) {
+            sem3.acquire();
             printNumber(i);
-            flag = 0;
-            lock.unlock();
-            cv_zero.notify_one();
-            i+=2;
+            sem1.release();
         }
     }
 
     void odd(function<void(int)> printNumber) {
-        int i = 1;
-        while(i<=n) {
-            unique_lock<mutex> lock(mtx);
-            while(flag!=1) {
-                cv_one.wait(lock);
-            }
+        for(int i=1;i<=n;i+=2) {
+            sem2.acquire();
             printNumber(i);
-            flag = 0;
-            lock.unlock();
-            cv_zero.notify_one();
-            i+=2;
+            sem1.release();
         }
     }
 };
