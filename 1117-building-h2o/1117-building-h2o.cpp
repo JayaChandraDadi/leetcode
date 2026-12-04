@@ -22,9 +22,9 @@ public:
             lock.unlock();
             o_cv.notify_all();
         }
-        else {
-            lock.unlock();
-        }
+        //else {
+            //lock.unlock();
+        //}
     }
 
     void oxygen(function<void()> releaseOxygen) {
