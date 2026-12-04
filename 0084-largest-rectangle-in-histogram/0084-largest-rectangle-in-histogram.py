@@ -11,7 +11,7 @@ class Solution:
                     pse = st[-1]
                 else:
                     pse = -1
-                maxarea = max(maxarea,nums[idx]*(nse - pse - 1))
+                maxarea = max(maxarea,nums[idx]*(nse-pse-1))
             st.append(i)
         while(st):
             nse = n
@@ -20,5 +20,5 @@ class Solution:
                 pse = st[-1]
             else:
                 pse = -1
-            maxarea = max(maxarea,nums[idx]*(nse - pse - 1))
+            maxarea = max(maxarea,nums[idx]*(nse-pse-1))
         return maxarea
