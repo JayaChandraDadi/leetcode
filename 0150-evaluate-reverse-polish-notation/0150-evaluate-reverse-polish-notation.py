@@ -1,19 +1,19 @@
 class Solution:
-    def evalRPN(self, tokens: List[str]) -> int:
+    def evalRPN(self, nums: list[str]) -> int:
+        n = len(nums)
         st = []
-        i = 0
-        for i in range(len(tokens)):
-            if tokens[i]!='+' and tokens[i]!='-' and tokens[i]!='*' and tokens[i]!='/':
-                st.append(int(tokens[i]))
-            else:
-                b = st.pop()
-                a = st.pop()
-                if tokens[i]=='+':
-                    st.append(a + b)
-                elif tokens[i]=='-':
-                    st.append(a - b)
-                elif tokens[i]=='*':
-                    st.append(a*b)
+        for i in range(n):
+            if nums[i]=='+' or nums[i]=='-' or nums[i]=='*' or nums[i]=='/':
+                el2 = st.pop()
+                el1 = st.pop()
+                if nums[i]=='+':
+                    st.append(el1 + el2)
+                elif nums[i]=='-':
+                    st.append(el1-el2)
+                elif nums[i]=='*':
+                    st.append(el1*el2)
                 else:
-                    st.append(int(a/b))
-        return (st[-1])
+                    st.append(int(el1/el2))
+            else:
+                st.append(int(nums[i]))
+        return st[-1]
