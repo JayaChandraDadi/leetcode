@@ -1,16 +1,11 @@
-class Solution(object):
-    def dailyTemperatures(self, temperatures):
-        n = len(temperatures)
-        nge = [-1]*n
+class Solution:
+    def dailyTemperatures(self, nums: list[int]) -> list[int]:
+        n = len(nums)
+        ans = [0]*n
         st = []
-        for i in range(len(temperatures)-1,-1,-1):
-            while st and temperatures[st[-1]]<=temperatures[i]:
-                st.pop()
-            if not st:
-                nge[i] = 0
-            else:
-                nge[i] = st[-1]-i 
+        for i in range(n):
+            while st and nums[st[-1]]<nums[i]:
+                idx = st.pop()
+                ans[idx] = i - idx
             st.append(i)
-        return nge
-
-        
+        return ans
