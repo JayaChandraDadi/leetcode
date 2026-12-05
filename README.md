@@ -1650,4 +1650,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1117-building-h2o](https://github.com/JayaChandraDadi/leetcode/tree/master/1117-building-h2o) |
 | [1195-fizz-buzz-multithreaded](https://github.com/JayaChandraDadi/leetcode/tree/master/1195-fizz-buzz-multithreaded) |
 | [1226-the-dining-philosophers](https://github.com/JayaChandraDadi/leetcode/tree/master/1226-the-dining-philosophers) |
+## K-D Tree
+|  |
+| ------- |
+| [0973-k-closest-points-to-origin](https://github.com/JayaChandraDadi/leetcode/tree/master/0973-k-closest-points-to-origin) |
 <!---LeetCode Topics End-->
