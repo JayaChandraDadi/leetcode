@@ -1,15 +1,15 @@
 import heapq
-import math
 class Solution:
-    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:
+    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
         pq = []
-        for i in range(len(points)):
-            x = points[i][0]
-            y = points[i][1]
-            dist = x**2 + y**2
-            heapq.heappush(pq,(dist,[x,y]))
         ans = []
-        for i in range(k):
-            dist,point = heapq.heappop(pq)
+        for x,y in points:
+            dist = x**2 + y**2
+            if len(pq)<k:
+                heapq.heappush(pq,(-dist,[x,y]))
+            elif dist<abs(pq[0][0]):
+                heapq.heappop(pq)
+                heapq.heappush(pq,(-dist,[x,y]))
+        for dist,point in pq:
             ans.append(point)
         return ans
