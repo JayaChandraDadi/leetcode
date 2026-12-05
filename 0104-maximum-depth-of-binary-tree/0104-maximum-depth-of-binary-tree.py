@@ -5,11 +5,11 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def depth(self,root):
-        if root==None:
-            return 0
-        left = 1 + self.depth(root.left)
-        right = 1+ self.depth(root.right)
-        return max(left,right)
-    def maxDepth(self, root: Optional[TreeNode]) -> int:
-        return self.depth(root)
+    def maxDepth(self, root: TreeNode | None) -> int:
+        def dfs(root):
+            if not root:
+                return 0
+            left = dfs(root.left)
+            right = dfs(root.right)
+            return 1 + max(left,right)
+        return dfs(root)
