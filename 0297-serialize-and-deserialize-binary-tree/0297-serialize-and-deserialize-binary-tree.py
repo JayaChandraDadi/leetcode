@@ -9,36 +9,38 @@ class Codec:
     def serialize(self, root):
         q = deque()
         q.append(root)
-        result = ''
+        res = ''
         while(q):
-            for i in range(len(q)):
+            n = len(q)
+            for i in range(n):
                 node = q.popleft()
-                if not node:
-                    result+='#'+','
+                if node==None:
+                    res+='#' + ','
                     continue
                 else:
-                    result+=str(node.val)+','
+                    res+=str(node.val) + ','
                 q.append(node.left)
                 q.append(node.right)
-        return result
+        return res
     def deserialize(self, data):
-        if not data:
+        if data[0]=='#':
             return 
-        q = deque()
-        nodes = data.split(',')
-        if nodes[0]=='#':
-            return None
-        root = TreeNode(int(nodes[0]))
-        q.append(root)
         i = 1
-        while q and i<len(nodes)-1:
+        n = len(data)
+        data = data.split(',')
+        data = list(data)
+        root = TreeNode(int(data[0]))
+        q = deque()
+        q.append(root)
+        while(q and i<n):
+            length = len(q)
             node = q.popleft()
-            if nodes[i]!='#':
-                node.left = TreeNode(int(nodes[i]))
+            if data[i]!='#' and i<n:
+                node.left = TreeNode(int(data[i]))
                 q.append(node.left)
             i+=1
-            if nodes[i]!='#':
-                node.right = TreeNode(int(nodes[i]))
+            if data[i]!='#' and i<n:
+                node.right = TreeNode(int(data[i]))
                 q.append(node.right)
             i+=1
         return root
