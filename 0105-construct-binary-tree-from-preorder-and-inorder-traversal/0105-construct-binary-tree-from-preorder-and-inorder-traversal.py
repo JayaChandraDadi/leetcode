@@ -5,19 +5,18 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def dfs(self,prestart,preend,instart,inend,preorder,inorder,hashmap):
-        if prestart>preend or instart>inend:
-            return None
-        val = preorder[prestart]
-        inindex = hashmap[val]
-        node = TreeNode(val)
-        numsleft = inindex - instart
-        node.left = self.dfs(prestart+1,prestart+numsleft,instart,inindex-1,preorder,inorder,hashmap)
-        node.right = self.dfs(prestart+numsleft+1,preend,inindex+1,inend,preorder,inorder,hashmap)
-        return node
-    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
-        hashmap = {}
-        n = len(preorder)
+    def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
+        self.hashmap = {}
+        n = len(inorder)
         for i in range(n):
-            hashmap[inorder[i]] = i
-        return self.dfs(0,n-1,0,n-1,preorder,inorder,hashmap)
+            self.hashmap[inorder[i]] = i
+        def dfs(instart,inend,prestart,preend,preorder,inorder):
+            if instart>inend or prestart>preend:
+                return None
+            inindex = self.hashmap[preorder[prestart]]
+            node = TreeNode(preorder[prestart])
+            numsleft = inindex - instart
+            node.left = dfs(instart,inindex-1,prestart+1,prestart+numsleft,preorder,inorder)
+            node.right = dfs(inindex+1,inend,prestart+1+numsleft,preend,preorder,inorder)
+            return node
+        return dfs(0,n-1,0,n-1,preorder,inorder)
