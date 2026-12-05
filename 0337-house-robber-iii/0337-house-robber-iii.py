@@ -5,14 +5,14 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def robbery(self,root):
+    def dfs(self,root):
         if not root:
-            return (0,0)
-        left = self.robbery(root.left)
-        right = self.robbery(root.right)
+            return [0,0]
+        left = self.dfs(root.left)
+        right = self.dfs(root.right)
         rob = root.val + left[1] + right[1]
         not_rob = max(left) + max(right)
         return [rob,not_rob]
-    def rob(self, root: Optional[TreeNode]) -> int:
-        res = self.robbery(root)
-        return max(res)
+    def rob(self, root: TreeNode | None) -> int:
+        ans = self.dfs(root)
+        return max(ans)
