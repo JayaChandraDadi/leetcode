@@ -5,16 +5,14 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def pathsum(self,root):
-        if not root:
-            return 0
-        leftsum = max(self.pathsum(root.left),0)
-        rightsum = max(self.pathsum(root.right),0)
-        self.maxi = max(self.maxi,leftsum+rightsum+root.val)
-        return max(leftsum,rightsum) + root.val
-
-    def maxPathSum(self, root: Optional[TreeNode]) -> int:
-         self.maxi = float('-inf')
-         self.pathsum(root)
-         return self.maxi
-        
+    def maxPathSum(self, root: TreeNode | None) -> int:
+        self.maxi = float('-inf')
+        def dfs(root):
+            if not root:
+                return 0
+            leftsum = max(dfs(root.left),0)
+            rightsum = max(dfs(root.right),0)
+            self.maxi = max(self.maxi,root.val + leftsum + rightsum)
+            return root.val + max(leftsum,rightsum)
+        dfs(root)
+        return self.maxi
