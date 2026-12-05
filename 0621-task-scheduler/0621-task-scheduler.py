@@ -5,25 +5,19 @@ class Solution:
         hashmap = {}
         pq = []
         q = deque()
+        maxfreq = float('-inf')
+        maxct = 0
         for task in tasks:
             if task not in hashmap:
                 hashmap[task] = 0
             hashmap[task]+=1
-        for task,ct in hashmap.items():
-            heapq.heappush(pq,(-ct,task))
-        timestamp = 0
-        while(pq or q):
-            if pq:
-                freq,task = heapq.heappop(pq)
-                timestamp+=1
-                freq = abs(freq)
-                freq-=1
-                if freq!=0:
-                    q.append((freq,timestamp+n,task))
-            else:
-                while(timestamp<q[0][1]):
-                    timestamp+=1
-            while q and timestamp>=q[0][1]:
-                freq,_,task = q.popleft()
-                heapq.heappush(pq,(-freq,task))
-        return timestamp
+            maxfreq = max(maxfreq,hashmap[task])
+        for task,freq in hashmap.items():
+            if freq==maxfreq:
+                maxct+=1
+            partations = maxfreq - 1
+            partation_size = n - (maxct - 1)
+            empty_slots = partations*partation_size
+            remaining_tasks = len(tasks) - maxfreq*maxct
+            idle = max(0,empty_slots - remaining_tasks)
+        return len(tasks) + idle
