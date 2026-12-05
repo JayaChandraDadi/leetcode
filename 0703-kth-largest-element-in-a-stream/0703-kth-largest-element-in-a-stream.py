@@ -1,14 +1,21 @@
 import heapq
 class KthLargest:
-    def __init__(self, k: int, nums: List[int]):
+
+    def __init__(self, k: int, nums: list[int]):
         self.pq = []
         self.k = k
-        for num in nums:
-            self.add(num)
+        for i in range(len(nums)):
+            if len(self.pq)<k:
+                heapq.heappush(self.pq,nums[i])
+            elif nums[i]>self.pq[0]:
+                heapq.heappop(self.pq)
+                heapq.heappush(self.pq,nums[i])
     def add(self, val: int) -> int:
-        heapq.heappush(self.pq,(val))
-        while self.pq and len(self.pq)>self.k:
+        if not self.pq or len(self.pq)<self.k:
+            heapq.heappush(self.pq,val)
+        elif val>self.pq[0]:
             heapq.heappop(self.pq)
+            heapq.heappush(self.pq,val)
         return self.pq[0]
 # Your KthLargest object will be instantiated and called as such:
 # obj = KthLargest(k, nums)
