@@ -5,14 +5,12 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def dfs(self,root):
-        if not root:
-            return 
-        temp = root.left
-        root.left = root.right
-        root.right = temp
-        self.dfs(root.left)
-        self.dfs(root.right)
+    def invertTree(self, root: TreeNode | None) -> TreeNode | None:
+        def dfs(root):
+            if not root:
+                return 
+            root.left,root.right = root.right,root.left
+            dfs(root.right)
+            dfs(root.left)
+        dfs(root)
         return root
-    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
-        return self.dfs(root)
