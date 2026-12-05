@@ -5,16 +5,14 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def diameter(self,root):
-        if not root:
-            return 0
-        lh = self.diameter(root.left)
-        rh = self.diameter(root.right)
-        self.maxi = max(self.maxi,lh+rh)
-        return 1+max(lh,rh)
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
-        self.maxi = 0
-        self.diameter(root)
-        return self.maxi
-
-        
+        self.diameter = 0
+        def dfs(root):
+            if not root:
+                return 0
+            left = dfs(root.left)
+            right = dfs(root.right)
+            self.diameter = max(self.diameter,left+right)
+            return 1 + max(left,right)
+        dfs(root)
+        return self.diameter
