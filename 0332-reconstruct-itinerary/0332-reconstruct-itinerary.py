@@ -1,19 +1,20 @@
-import heapq
 class Solution:
-    def findItinerary(self, tickets: List[List[str]]) -> List[str]:
-        visited = set()
+    def findItinerary(self, tickets: list[list[str]]) -> list[str]:
         adj = {}
-        for dept,ari in tickets:
-            if dept not in adj:
-                adj[dept] = []
-            heapq.heappush(adj[dept],(ari))
+        for arr,dest in tickets:
+            if arr not in adj:
+                adj[arr] = []
+            adj[arr].append(dest)
+        for node,_ in adj.items():
+            adj[node].sort(reverse=True)
         ans = []
-        def dfs(node):
-            if not node:
+        def dfs(node,adj):
+            if node not in adj:
+                ans.append(node)
                 return 
-            while node in adj and adj[node]:
-                next_airport = heapq.heappop(adj[node])
-                dfs(next_airport)
+            while(adj[node]):
+                nei = adj[node].pop()
+                dfs(nei,adj)
             ans.append(node)
-        dfs('JFK')
+        dfs('JFK',adj)
         return ans[::-1]
