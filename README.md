@@ -229,6 +229,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3501-delete-nodes-from-linked-list-present-in-array](https://github.com/Jaichandra242003-aiml/leetcode/tree/master/3501-delete-nodes-from-linked-list-present-in-array) |
 | [3573-best-time-to-buy-and-sell-stock-v](https://github.com/JayaChandraDadi/leetcode/tree/master/3573-best-time-to-buy-and-sell-stock-v) |
 | [3620-network-recovery-pathways](https://github.com/JayaChandraDadi/leetcode/tree/master/3620-network-recovery-pathways) |
+| [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/JayaChandraDadi/leetcode/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
 ## Two Pointers
 |  |
 | ------- |
@@ -395,6 +396,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2712-minimum-cost-to-make-all-characters-equal](https://github.com/JayaChandraDadi/leetcode/tree/master/2712-minimum-cost-to-make-all-characters-equal) |
 | [3573-best-time-to-buy-and-sell-stock-v](https://github.com/JayaChandraDadi/leetcode/tree/master/3573-best-time-to-buy-and-sell-stock-v) |
 | [3620-network-recovery-pathways](https://github.com/JayaChandraDadi/leetcode/tree/master/3620-network-recovery-pathways) |
+| [3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element](https://github.com/JayaChandraDadi/leetcode/tree/master/3738-longest-non-decreasing-subarray-after-replacing-at-most-one-element) |
 ## Math
 |  |
 | ------- |
