@@ -1,9 +1,13 @@
-#include <semaphore>
+#include <mutex>
+#include <condition_variable>
+using namespace std;
 class FooBar {
 private:
     int n;
-    binary_semaphore sem1{1};
-    binary_semaphore sem2{0};
+    condition_variable cv1;
+    condition_variable cv2;
+    int flag = 0;
+    mutex mtx;
 public:
     FooBar(int n) {
         this->n = n;
@@ -12,18 +16,26 @@ public:
     void foo(function<void()> printFoo) {
         
         for (int i = 0; i < n; i++) {
-            sem1.acquire();
+            unique_lock<mutex> lock(mtx);
+            while(flag!=0) {
+                cv1.wait(lock);
+            }
         	printFoo();
-            sem2.release();
+            flag = 1;
+            cv2.notify_all();
+
         }
     }
 
     void bar(function<void()> printBar) {
-        
         for (int i = 0; i < n; i++) {
-            sem2.acquire();
-        	printBar();
-            sem1.release();
+            unique_lock<mutex> lock(mtx);
+            while(flag!=1) {
+                cv2.wait(lock);
+            }
+            printBar();
+            flag = 0;
+            cv1.notify_all();
         }
     }
 };
